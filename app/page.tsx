@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ourpot.app"
+const SUPPORT_EMAIL = "ourpot.inquery@gmail.com"
 
 export default function LandingPage() {
   return (
@@ -258,7 +259,7 @@ export default function LandingPage() {
               <h4 className="font-semibold mb-4">Support</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <Link href="mailto:support@our-pot.com" className="hover:text-foreground transition-colors">
+                  <Link href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-foreground transition-colors">
                     Contact Us
                   </Link>
                 </li>
@@ -273,17 +274,17 @@ export default function LandingPage() {
                     Privacy Policy
                   </Link>
                 </li>
-                <li>
-                  <Link href="#" className="hover:text-foreground transition-colors">
-                    Terms of Service
-                  </Link>
-                </li>
               </ul>
             </div>
           </div>
 
           <div className="pt-8 border-t border-border text-center text-sm text-muted-foreground">
-            <p>Support: support@our-pot.com</p>
+            <p>
+              Support:{" "}
+              <Link href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-foreground transition-colors">
+                {SUPPORT_EMAIL}
+              </Link>
+            </p>
             <p className="mt-2">&copy; 2026 Kivov Digital. All rights reserved.</p>
           </div>
         </div>
