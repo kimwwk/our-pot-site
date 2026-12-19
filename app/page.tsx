@@ -93,7 +93,7 @@ export default function LandingPage() {
 
               <p className="text-xl text-muted-foreground mb-6 text-pretty max-w-2xl mx-auto">
                 Keep your shared money in one pot and see what each of you put in, who paid and what&apos;s left.
-                Your AI assistant drafts the entries, and nothing is saved until you approve it.
+                Your AI assistant drafts the entries, and nothing goes into your ledger until you approve it.
               </p>
 
               <p className="text-base text-muted-foreground mb-10 text-pretty max-w-2xl mx-auto">
@@ -154,7 +154,8 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-xl font-semibold mb-2">You Approve</h3>
                 <p className="text-muted-foreground">
-                  Nothing touches your ledger without your approval. Review, edit, or reject any AI proposal.
+                  Nothing touches your ledger without your approval. For each AI proposal: approve it, ask the assistant
+                  to change it, or discard it.
                 </p>
               </Card>
 
@@ -217,7 +218,7 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Review Proposals</h3>
                 <p className="text-muted-foreground">
-                  AI drafts expense entries with smart categorization. Edit or adjust as needed.
+                  AI drafts expense entries with smart categorization. Ask for changes in your own words.
                 </p>
               </div>
 
