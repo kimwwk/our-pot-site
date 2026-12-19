@@ -3,8 +3,8 @@ import { Card } from "@/components/ui/card"
 import { ArrowRight, Bot, Receipt, CheckCircle, Smartphone, ShieldCheck, PiggyBank } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { playStoreLink } from "@/lib/site"
 
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ourpot.app"
 const SUPPORT_EMAIL = "ourpot.inquery@gmail.com"
 
 export default function LandingPage() {
@@ -31,7 +31,7 @@ export default function LandingPage() {
               Privacy
             </Link>
             <Button size="sm" asChild>
-              <Link href={PLAY_STORE_URL} target="_blank">Get the App</Link>
+              <Link href={playStoreLink("nav")} target="_blank">Get the App</Link>
             </Button>
           </nav>
         </div>
@@ -68,7 +68,7 @@ export default function LandingPage() {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="text-lg px-8" asChild>
-                  <Link href={PLAY_STORE_URL} target="_blank">
+                  <Link href={playStoreLink("hero")} target="_blank">
                     Get it on Google Play
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
@@ -216,7 +216,7 @@ export default function LandingPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" variant="secondary" className="text-lg px-8" asChild>
-                  <Link href={PLAY_STORE_URL} target="_blank">
+                  <Link href={playStoreLink("footer")} target="_blank">
                     Get it on Google Play
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
