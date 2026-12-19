@@ -1,7 +1,14 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
+
+export const metadata: Metadata = {
+  title: "Privacy policy",
+  description:
+    "The privacy policy for Our Pot, the shared expense tracker for Android: what stays on your phone and what the AI assistant sends to our server and OpenAI.",
+}
 
 export default function PrivacyPage() {
   return (
@@ -9,8 +16,8 @@ export default function PrivacyPage() {
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/our-pot-icon.png" alt="our-pot logo" width={36} height={36} className="rounded-lg" />
-            <span className="text-2xl font-bold">our-pot</span>
+            <Image src="/our-pot-icon.png" alt="Our Pot logo" width={36} height={36} className="rounded-lg" />
+            <span className="text-2xl font-bold">Our Pot</span>
           </Link>
           <Button variant="ghost" size="sm" asChild>
             <Link href="/">

@@ -8,8 +8,12 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "our-pot - AI-Assisted Expense Tracking",
-  description: "Your AI assistant for the household pot. Stop the tedious manual entry - our AI proposes expense entries for you to review and approve.",
+  title: {
+    default: "Our Pot: Shared Expense Tracker for Couples",
+    template: "%s | Our Pot",
+  },
+  description:
+    "Keep your shared money in one pot: who put in, who paid, what's left. The AI drafts entries you approve. No bank link, no sign-up. Android.",
   icons: {
     icon: "/our-pot-icon-32x32.png",
     apple: "/our-pot-icon.png",

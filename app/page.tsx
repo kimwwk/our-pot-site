@@ -14,8 +14,8 @@ export default function LandingPage() {
       <header className="border-b border-border bg-background">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/our-pot-icon.png" alt="our-pot logo" width={40} height={40} className="rounded-lg" />
-            <span className="text-2xl font-bold">our-pot</span>
+            <Image src="/our-pot-icon.png" alt="Our Pot logo" width={40} height={40} className="rounded-lg" />
+            <span className="text-2xl font-bold">Our Pot</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6">
             <Link href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -50,19 +50,20 @@ export default function LandingPage() {
                 Now live on Google Play
               </div>
 
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 text-balance leading-tight">
-                Your AI assistant
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 text-balance leading-tight">
+                A shared expense tracker
                 <br />
-                <span className="text-primary">for the household pot</span>
+                <span className="text-primary">for the two of you</span>
               </h1>
 
               <p className="text-xl text-muted-foreground mb-6 text-pretty max-w-2xl mx-auto">
-                Stop the tedious manual entry. Our AI proposes expense entries for you to review and approve.
-                You stay in control while your assistant does the heavy lifting.
+                Keep your shared money in one pot and see what each of you put in, who paid and what&apos;s left.
+                Your AI assistant drafts the entries, and nothing is saved until you approve it.
               </p>
 
               <p className="text-base text-muted-foreground mb-10 text-pretty max-w-2xl mx-auto">
-                Available now on Android. Download it free from Google Play.
+                Works just as well for a household or flatmates who keep a kitty. Available now on Android.
+                Download it free from Google Play.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -211,7 +212,7 @@ export default function LandingPage() {
                 Ready to let AI handle the tedious stuff?
               </h2>
               <p className="text-xl mb-8 text-primary-foreground/90 text-pretty">
-                Track your household expenses with an assistant that respects your control
+                Track your shared expenses with an assistant that respects your control
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" variant="secondary" className="text-lg px-8" asChild>
@@ -235,10 +236,10 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <Image src="/our-pot-icon.png" alt="our-pot logo" width={32} height={32} className="rounded-lg" />
-                <span className="text-xl font-bold">our-pot</span>
+                <Image src="/our-pot-icon.png" alt="Our Pot logo" width={32} height={32} className="rounded-lg" />
+                <span className="text-xl font-bold">Our Pot</span>
               </div>
-              <p className="text-sm text-muted-foreground">AI-assisted expense tracking for your household</p>
+              <p className="text-sm text-muted-foreground">A shared expense tracker for couples, households and flatmates</p>
             </div>
 
             <div>
