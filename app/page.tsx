@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card"
 import { ArrowRight, Bot, Receipt, CheckCircle, Smartphone, ShieldCheck, PiggyBank } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-import { playStoreLink, sharedOpenGraph } from "@/lib/site"
+import { PLAY_STORE_URL, SITE_NAME, SITE_URL, playStoreLink, sharedOpenGraph } from "@/lib/site"
 
 const SUPPORT_EMAIL = "ourpot.inquery@gmail.com"
 
@@ -13,9 +13,38 @@ export const metadata: Metadata = {
   openGraph: { ...sharedOpenGraph, url: "/" },
 }
 
+// Tells search engines this page is the app's home. No aggregateRating until
+// the app has real Play ratings.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    {
+      "@type": "MobileApplication",
+      name: SITE_NAME,
+      operatingSystem: "ANDROID",
+      applicationCategory: "FinanceApplication",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "CAD" },
+      installUrl: PLAY_STORE_URL,
+      url: SITE_URL,
+      image: `${SITE_URL}/our-pot-icon.png`,
+      description:
+        "A shared expense tracker for couples: keep your shared money in one pot and see who put in, who paid and what's left. The AI assistant drafts entries you approve.",
+    },
+  ],
+}
+
 export default function LandingPage() {
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       {/* Hero Section */}
       <header className="border-b border-border bg-background">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
