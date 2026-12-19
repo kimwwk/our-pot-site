@@ -1,21 +1,56 @@
+import type { Metadata } from "next"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { ArrowRight, Bot, Receipt, CheckCircle, Smartphone, ShieldCheck, Sparkles } from "lucide-react"
+import { ArrowRight, Bot, Receipt, CheckCircle, Smartphone, ShieldCheck, PiggyBank } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { PLAY_STORE_URL, SITE_NAME, SITE_URL, playStoreLink, sharedOpenGraph } from "@/lib/site"
 
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ourpot.app"
 const SUPPORT_EMAIL = "ourpot.inquery@gmail.com"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { ...sharedOpenGraph, url: "/" },
+}
+
+// Tells search engines this page is the app's home. No aggregateRating until
+// the app has real Play ratings.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    {
+      "@type": "MobileApplication",
+      name: SITE_NAME,
+      operatingSystem: "ANDROID",
+      applicationCategory: "FinanceApplication",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "CAD" },
+      installUrl: PLAY_STORE_URL,
+      url: SITE_URL,
+      image: `${SITE_URL}/our-pot-icon.png`,
+      description:
+        "A shared expense tracker for couples: keep your shared money in one pot and see who put in, who paid and what's left. The AI assistant drafts entries you approve.",
+    },
+  ],
+}
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       {/* Hero Section */}
       <header className="border-b border-border bg-background">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/our-pot-icon.png" alt="our-pot logo" width={40} height={40} className="rounded-lg" />
-            <span className="text-2xl font-bold">our-pot</span>
+            <Image src="/our-pot-icon.png" alt="Our Pot logo" width={40} height={40} className="rounded-lg" />
+            <span className="text-2xl font-bold">Our Pot</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6">
             <Link href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -31,7 +66,7 @@ export default function LandingPage() {
               Privacy
             </Link>
             <Button size="sm" asChild>
-              <Link href={PLAY_STORE_URL} target="_blank">Get the App</Link>
+              <Link href={playStoreLink("nav")} target="_blank">Get the App</Link>
             </Button>
           </nav>
         </div>
@@ -50,24 +85,25 @@ export default function LandingPage() {
                 Now live on Google Play
               </div>
 
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 text-balance leading-tight">
-                Your AI assistant
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 text-balance leading-tight">
+                A shared expense tracker
                 <br />
-                <span className="text-primary">for the household pot</span>
+                <span className="text-primary">for the two of you</span>
               </h1>
 
               <p className="text-xl text-muted-foreground mb-6 text-pretty max-w-2xl mx-auto">
-                Stop the tedious manual entry. Our AI proposes expense entries for you to review and approve.
-                You stay in control while your assistant does the heavy lifting.
+                Keep your shared money in one pot and see what each of you put in, who paid and what&apos;s left.
+                Your AI assistant drafts the entries, and nothing goes into your ledger until you approve it.
               </p>
 
               <p className="text-base text-muted-foreground mb-10 text-pretty max-w-2xl mx-auto">
-                Available now on Android. Download it free from Google Play.
+                Works just as well for a household or flatmates who keep a kitty. Available now on Android.
+                Download it free from Google Play.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="text-lg px-8" asChild>
-                  <Link href={PLAY_STORE_URL} target="_blank">
+                  <Link href={playStoreLink("hero")} target="_blank">
                     Get it on Google Play
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
@@ -93,61 +129,64 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Bot className="h-6 w-6 text-primary" />
+                  <PiggyBank className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">AI Proposals</h3>
+                <h3 className="text-xl font-semibold mb-2">One Shared Pot</h3>
                 <p className="text-muted-foreground">
-                  Tell your AI assistant about expenses in natural language. It drafts entries for your review.
+                  See what each of you put in, what was spent, who paid out of pocket and what&apos;s left in the pot.
                 </p>
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
-                  <CheckCircle className="h-6 w-6 text-secondary" />
+                  <Bot className="h-6 w-6 text-secondary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">You Approve</h3>
+                <h3 className="text-xl font-semibold mb-2">AI Proposals</h3>
                 <p className="text-muted-foreground">
-                  Nothing touches your ledger without your approval. Review, edit, or reject any AI proposal.
+                  Write what you spent the way you&apos;d text it. Your AI assistant drafts the entry with the amount, a category
+                  and who paid.
                 </p>
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <ShieldCheck className="h-6 w-6 text-accent" />
+                  <CheckCircle className="h-6 w-6 text-accent" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">No Bank Linking</h3>
+                <h3 className="text-xl font-semibold mb-2">You Approve</h3>
                 <p className="text-muted-foreground">
-                  No need to connect your bank accounts. Your financial data stays yours.
+                  Nothing touches your ledger without your approval. For each AI proposal: approve it, ask the assistant
+                  to change it, or discard it.
                 </p>
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Smartphone className="h-6 w-6 text-primary" />
+                  <ShieldCheck className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Data Stored Locally</h3>
+                <h3 className="text-xl font-semibold mb-2">No Bank Link, No Sign-up</h3>
                 <p className="text-muted-foreground">
-                  Your expense data lives on your device, not on our servers.
+                  No need to connect a bank or create an account. Open the app and start a pot.
                 </p>
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
-                  <Receipt className="h-6 w-6 text-secondary" />
+                  <Smartphone className="h-6 w-6 text-secondary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Smart Categories</h3>
+                <h3 className="text-xl font-semibold mb-2">Ledger Kept on Your Phone</h3>
                 <p className="text-muted-foreground">
-                  AI suggests categories based on context. You always have final say on how things are organized.
+                  Your ledger is kept on your phone, not on our servers. When you use the AI assistant, what you type and
+                  the pot details it needs are sent to our server and OpenAI to draft the entry.
                 </p>
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <Sparkles className="h-6 w-6 text-accent" />
+                  <Receipt className="h-6 w-6 text-accent" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Non-Destructive History</h3>
+                <h3 className="text-xl font-semibold mb-2">Smart Categories</h3>
                 <p className="text-muted-foreground">
-                  Rejected proposals are archived, not deleted. Revisit past suggestions anytime.
+                  AI suggests categories based on context. You always have final say on how things are organized.
                 </p>
               </Card>
             </div>
@@ -179,7 +218,7 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Review Proposals</h3>
                 <p className="text-muted-foreground">
-                  AI drafts expense entries with smart categorization. Edit or adjust as needed.
+                  AI drafts expense entries with smart categorization. Ask for changes in your own words.
                 </p>
               </div>
 
@@ -193,6 +232,11 @@ export default function LandingPage() {
                 </p>
               </div>
             </div>
+
+            <p className="max-w-2xl mx-auto mt-12 text-center text-muted-foreground text-pretty">
+              Good to know: one phone keeps the pot. The other person doesn&apos;t need the app; you record what
+              they put in and what they paid. There is no sync between phones yet.
+            </p>
           </div>
         </section>
 
@@ -204,11 +248,11 @@ export default function LandingPage() {
                 Ready to let AI handle the tedious stuff?
               </h2>
               <p className="text-xl mb-8 text-primary-foreground/90 text-pretty">
-                Track your household expenses with an assistant that respects your control
+                Track your shared expenses with an assistant that respects your control
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" variant="secondary" className="text-lg px-8" asChild>
-                  <Link href={PLAY_STORE_URL} target="_blank">
+                  <Link href={playStoreLink("footer")} target="_blank">
                     Get it on Google Play
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
@@ -228,10 +272,10 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <Image src="/our-pot-icon.png" alt="our-pot logo" width={32} height={32} className="rounded-lg" />
-                <span className="text-xl font-bold">our-pot</span>
+                <Image src="/our-pot-icon.png" alt="Our Pot logo" width={32} height={32} className="rounded-lg" />
+                <span className="text-xl font-bold">Our Pot</span>
               </div>
-              <p className="text-sm text-muted-foreground">AI-assisted expense tracking for your household</p>
+              <p className="text-sm text-muted-foreground">A shared expense tracker for couples, households and flatmates</p>
             </div>
 
             <div>
