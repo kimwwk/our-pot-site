@@ -176,7 +176,17 @@ export default function LandingPage() {
                 <h3 className="text-xl font-semibold mb-2">Ledger Kept on Your Phone</h3>
                 <p className="text-muted-foreground">
                   Your ledger is kept on your phone, not on our servers. When you use the AI assistant, what you type and
-                  the pot details it needs are sent to our server and OpenAI to draft the entry.
+                  the pot details it needs are sent to our server and OpenAI to draft the entry. Our server doesn&apos;t
+                  store them or write them to logs. OpenAI is asked not to store them and handles them under its{" "}
+                  <Link
+                    href="https://developers.openai.com/api/docs/guides/your-data"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-foreground transition-colors"
+                  >
+                    API data policy
+                  </Link>
+                  .
                 </p>
               </Card>
 
