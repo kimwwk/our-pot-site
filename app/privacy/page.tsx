@@ -40,7 +40,8 @@ export default function PrivacyPage() {
           </section>
         </div>
         <iframe
-          src="/terms.html"
+          src="/privacy-notice.html"
+          title="Our Pot privacy notice"
           className="w-full h-screen border-0 bg-white"
         />
       </main>
