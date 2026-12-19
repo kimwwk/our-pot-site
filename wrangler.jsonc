@@ -3,6 +3,7 @@
   "name": "our-pot-site",
   "compatibility_date": "2024-12-01",
   "assets": {
-    "directory": "./out"
+    "directory": "./out",
+    "not_found_handling": "404-page"
   }
 }

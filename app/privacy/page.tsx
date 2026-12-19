@@ -1,7 +1,17 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
+import { sharedOpenGraph } from "@/lib/site"
+
+export const metadata: Metadata = {
+  title: "Privacy policy",
+  description:
+    "The privacy policy for Our Pot, the shared expense tracker for Android: what stays on your phone and what the AI assistant sends to our server and OpenAI.",
+  alternates: { canonical: "/privacy" },
+  openGraph: { ...sharedOpenGraph, url: "/privacy" },
+}
 
 export default function PrivacyPage() {
   return (
@@ -9,8 +19,8 @@ export default function PrivacyPage() {
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/our-pot-icon.png" alt="our-pot logo" width={36} height={36} className="rounded-lg" />
-            <span className="text-2xl font-bold">our-pot</span>
+            <Image src="/our-pot-icon.png" alt="Our Pot logo" width={36} height={36} className="rounded-lg" />
+            <span className="text-2xl font-bold">Our Pot</span>
           </Link>
           <Button variant="ghost" size="sm" asChild>
             <Link href="/">
@@ -26,11 +36,12 @@ export default function PrivacyPage() {
 
         <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8">
           <section>
-            <p className="text-muted-foreground mb-8">Last updated: January 3, 2026</p>
+            <p className="text-muted-foreground mb-8">Last updated: December 18, 2026</p>
           </section>
         </div>
         <iframe
-          src="/terms.html"
+          src="/privacy-notice.html"
+          title="Our Pot privacy notice"
           className="w-full h-screen border-0 bg-white"
         />
       </main>
