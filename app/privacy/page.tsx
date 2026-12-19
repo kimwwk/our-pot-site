@@ -3,11 +3,14 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
+import { sharedOpenGraph } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Privacy policy",
   description:
     "The privacy policy for Our Pot, the shared expense tracker for Android: what stays on your phone and what the AI assistant sends to our server and OpenAI.",
+  alternates: { canonical: "/privacy" },
+  openGraph: { ...sharedOpenGraph, url: "/privacy" },
 }
 
 export default function PrivacyPage() {

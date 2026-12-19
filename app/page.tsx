@@ -1,11 +1,17 @@
+import type { Metadata } from "next"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { ArrowRight, Bot, Receipt, CheckCircle, Smartphone, ShieldCheck, PiggyBank } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-import { playStoreLink } from "@/lib/site"
+import { playStoreLink, sharedOpenGraph } from "@/lib/site"
 
 const SUPPORT_EMAIL = "ourpot.inquery@gmail.com"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { ...sharedOpenGraph, url: "/" },
+}
 
 export default function LandingPage() {
   return (
