@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { ArrowRight, Bot, Receipt, CheckCircle, Smartphone, ShieldCheck, Sparkles } from "lucide-react"
+import { ArrowRight, Bot, Receipt, CheckCircle, Smartphone, ShieldCheck, PiggyBank } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -93,17 +93,28 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Bot className="h-6 w-6 text-primary" />
+                  <PiggyBank className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">AI Proposals</h3>
+                <h3 className="text-xl font-semibold mb-2">One Shared Pot</h3>
                 <p className="text-muted-foreground">
-                  Tell your AI assistant about expenses in natural language. It drafts entries for your review.
+                  See what each of you put in, what was spent, who paid out of pocket and what&apos;s left in the pot.
                 </p>
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
-                  <CheckCircle className="h-6 w-6 text-secondary" />
+                  <Bot className="h-6 w-6 text-secondary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">AI Proposals</h3>
+                <p className="text-muted-foreground">
+                  Write what you spent the way you&apos;d text it. Your AI assistant drafts the entry with the amount, a category
+                  and who paid.
+                </p>
+              </Card>
+
+              <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
+                  <CheckCircle className="h-6 w-6 text-accent" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">You Approve</h3>
                 <p className="text-muted-foreground">
@@ -112,42 +123,33 @@ export default function LandingPage() {
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
-                <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <ShieldCheck className="h-6 w-6 text-accent" />
-                </div>
-                <h3 className="text-xl font-semibold mb-2">No Bank Linking</h3>
-                <p className="text-muted-foreground">
-                  No need to connect your bank accounts. Your financial data stays yours.
-                </p>
-              </Card>
-
-              <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Smartphone className="h-6 w-6 text-primary" />
+                  <ShieldCheck className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Data Stored Locally</h3>
+                <h3 className="text-xl font-semibold mb-2">No Bank Link, No Sign-up</h3>
                 <p className="text-muted-foreground">
-                  Your expense data lives on your device, not on our servers.
+                  No need to connect a bank or create an account. Open the app and start a pot.
                 </p>
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
-                  <Receipt className="h-6 w-6 text-secondary" />
+                  <Smartphone className="h-6 w-6 text-secondary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Smart Categories</h3>
+                <h3 className="text-xl font-semibold mb-2">Ledger Kept on Your Phone</h3>
                 <p className="text-muted-foreground">
-                  AI suggests categories based on context. You always have final say on how things are organized.
+                  Your ledger is kept on your phone, not on our servers. When you use the AI assistant, what you type and
+                  the pot details it needs are sent to our server and OpenAI to draft the entry.
                 </p>
               </Card>
 
               <Card className="p-8 border-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <Sparkles className="h-6 w-6 text-accent" />
+                  <Receipt className="h-6 w-6 text-accent" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Non-Destructive History</h3>
+                <h3 className="text-xl font-semibold mb-2">Smart Categories</h3>
                 <p className="text-muted-foreground">
-                  Rejected proposals are archived, not deleted. Revisit past suggestions anytime.
+                  AI suggests categories based on context. You always have final say on how things are organized.
                 </p>
               </Card>
             </div>
@@ -193,6 +195,11 @@ export default function LandingPage() {
                 </p>
               </div>
             </div>
+
+            <p className="max-w-2xl mx-auto mt-12 text-center text-muted-foreground text-pretty">
+              Good to know: one phone keeps the pot. The other person doesn&apos;t need the app; you record what
+              they put in and what they paid. There is no sync between phones yet.
+            </p>
           </div>
         </section>
 
