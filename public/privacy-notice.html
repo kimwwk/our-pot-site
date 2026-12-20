@@ -64,7 +64,7 @@ each suggestion, ask the assistant to change it, or discard it.
 spent.
 - Data stored locally - Your expense ledger is kept on your device, not on our servers.
 When you use the AI assistant, what you type and the pot details it needs (such as
-member and category names and matching entries) are sent to our server and OpenAI to
+member and category names and the entries it looks up) are sent to our server and OpenAI to
 draft the entry. Our server does not store them or write them to logs. OpenAI is asked
 not to store them and handles them under its <a data-custom-class="link"
 href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener noreferrer"
@@ -437,7 +437,7 @@ maintain the security and operation of our application(s), for
 troubleshooting, and for our internal analytics and reporting
 purposes.</span></span></div>
 <div style="line-height: 1.5;"><br></div>
-<div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong>Usage Data.</strong> When you use the app, Google Analytics for Firebase records which screens you open. It also collects some information automatically, such as an app instance ID, the device's advertising ID where available, the device model, operating system and app version, language, approximate location (such as city, region and country, derived from the IP address) and when you use the app. We use this information to see how the app is used and to improve it. The screen names it records do not include the names, amounts or other contents of your pots.</span></span></div>
+<div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><strong>Usage Data.</strong> When you use the app, Google Analytics for Firebase records which screens you open. It also collects some information automatically, such as an app instance ID, the device model, operating system and app version, language, approximate location (such as city, region and country, derived from the IP address) and when you use the app. App versions before 2.1.2 also collect the device's advertising ID where available. We use this information to see how the app is used and to improve it. The screen names it records do not include the names, amounts or other contents of your pots.</span></span></div>
 <div style="line-height: 1.5;"><br></div>
 <div style="line-height: 1.5;">
 <bdt class="statement-end-if-in-editor"><span style="font-size: 15px;"><span
@@ -2037,7 +2037,7 @@ style="line-height: 1.5;">
 <div style="line-height: 1.5;"><br></div>
 <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text">The app uses the Google Analytics for Firebase software development kit (SDK). It records which screens of the app you open, together with the information described under "Usage Data" in "<a data-custom-class="link" href="#infocollect">WHAT INFORMATION DO WE COLLECT?</a>", and sends it to Google. We use it to see how the app is used and to improve it.</span></span></div>
 <div style="line-height: 1.5;"><br></div>
-<div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text">The app shows no ads, and we do not sell your personal information. Google Analytics for Firebase may collect device identifiers, such as the app instance ID and the device's advertising ID, as described in <a data-custom-class="link" href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google's privacy policy</a>.</span></span></div>
+<div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text">The app shows no ads, and we do not sell your personal information. Google Analytics for Firebase may collect device identifiers, such as the app instance ID and, in app versions before 2.1.2, the device's advertising ID, as described in <a data-custom-class="link" href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google's privacy policy</a>.</span></span></div>
 <div style="line-height: 1.5;"><br></div>
 <div style="line-height: 1.5;"><strong><span style="font-size: 15px;"><span data-custom-class="heading_2"><h3>Google Analytics for Firebase</h3></span></span></strong></div>
 <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text">We share the information described above with Google through Google Analytics for Firebase to analyze how the app is used. On Android, you can delete or reset your device's advertising ID in your device settings. To learn how Google uses this information, see <a data-custom-class="link" href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">How Google uses information from sites or apps that use its services</a>. For more information on the privacy practices of Google, please visit the <a data-custom-class="link" href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy &amp; Terms page</a>.</span></span></div>
@@ -2419,7 +2419,7 @@ agreement
 with
 third
 parties.
-When you use the AI assistant, what you type and the pot details it needs (member and category names and matching entries) are sent to our server, which passes them to OpenAI to draft the entry. Our server does not store them or write them to logs. OpenAI is asked not to store them and handles them under its <a data-custom-class="link" href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener noreferrer" target="_blank">API data policy</a>.</span>
+When you use the AI assistant, what you type and the pot details it needs (such as member and category names and the entries it looks up) are sent to our server, which passes them to OpenAI to draft the entry. Along with these, the app sends whether you approve or discard each suggestion and, from version 2.1.2, the pot's currency and today's date. Our server does not store them or write them to logs. OpenAI is asked not to store them and handles them under its <a data-custom-class="link" href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener noreferrer" target="_blank">API data policy</a>.</span>
 <bdt
 class="block-component">
 </bdt>
@@ -5477,7 +5477,7 @@ class="else-block">
 -
 <bdt
 class="question">
-Disclosure occurs only when users use the AI assistant: what they type and the pot details it needs (member and category names and matching entries) are sent to our server and OpenAI to draft the entry. The ledger itself stays on the device.
+Disclosure occurs only when users use the AI assistant: what they type and the pot details it needs (such as member and category names and the entries it looks up) are sent to our server and OpenAI to draft the entry. The ledger itself stays on the device.
 </bdt>
 <bdt
 class="statement-end-if-in-editor">
