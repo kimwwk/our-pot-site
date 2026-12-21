@@ -36,7 +36,7 @@ export default function PrivacyPage() {
 
         <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8">
           <section>
-            <p className="text-muted-foreground mb-8">Last updated: December 18, 2026</p>
+            <p className="text-muted-foreground mb-8">Last updated: December 21, 2026</p>
           </section>
         </div>
         <iframe
