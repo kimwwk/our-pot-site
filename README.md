@@ -1,30 +1,22 @@
-# Landing page design
+# Our Pot website
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+The landing page and privacy notice of [Our Pot](https://play.google.com/store/apps/details?id=com.ourpot.app), live at https://our-pot-site.kivov-digital.workers.dev. Built with Next.js as a static export and served by Cloudflare Workers.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/kimsing-ais-projects/v0-landing-page-design)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/lB8GznzcOgX)
+## Development
 
-## Overview
+Needs Node.js 20.9 or newer.
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # static export → ./out
+```
+
+The privacy notice is [public/privacy-notice.html](./public/privacy-notice.html), edited by hand. The site's public address is in [lib/site.ts](./lib/site.ts).
 
 ## Deployment
 
-Your project is live at:
+Pull requests go into `develop`. Cloudflare builds every branch and posts a preview link on the pull request; the preview of `develop` is https://develop-our-pot-site.kivov-digital.workers.dev.
 
-**[https://vercel.com/kimsing-ais-projects/v0-landing-page-design](https://vercel.com/kimsing-ais-projects/v0-landing-page-design)**
-
-## Build your app
-
-Continue building your app on:
-
-**[https://v0.app/chat/lB8GznzcOgX](https://v0.app/chat/lB8GznzcOgX)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+Every push to `main` goes live through [deploy-site.yml](./.github/workflows/deploy-site.yml).
